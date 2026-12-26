@@ -191,7 +191,7 @@ function clock(){$("#lt").textContent=new Date().toLocaleTimeString("en-GB")}clo
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   var imgs = {};
-  FILES.forEach(function(n){ imgs[n] = new Image(); imgs[n].src = "images/brush" + n + ".png"; });
+  FILES.forEach(function(n){ imgs[n] = new Image(); imgs[n].src = "hover_illustrations" + n + ".png"; });
   var c = document.createElement("canvas"), x = c.getContext("2d");
   c.setAttribute("aria-hidden", "true");
   c.style.cssText = "position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:90";
