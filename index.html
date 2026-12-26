@@ -8,7 +8,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,900&family=Raleway:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://use.typekit.net/kuq3fle.css">
 <link rel="stylesheet" href="styles.css">
-<style>.logo img{display:block;height:36px;width:auto;filter:brightness(0) invert(1)}</style>
+<style>
+/* top-left logo */
+header .logo img{display:block;height:64px;width:auto;filter:brightness(0) invert(1)}
+@media (max-width:420px){header .logo img{height:44px}}
+/* large centered logo */
+.hero #tg{grid-row:1;grid-column:1;position:relative;z-index:1;align-self:start}
+.hero #tg+div{grid-row:1/-1;grid-column:1;display:flex;flex-direction:column;min-height:0;padding-top:40px}
+.hero h1#nm{overflow:visible;flex:1;display:flex;align-items:center;justify-content:center;margin:0;padding:0;transform-origin:center}
+.hero h1#nm+.cue{margin-top:12px}
+#nm img{display:block;width:100%;height:68svh;object-fit:contain;object-position:center;opacity:0}
+body.in #nm img{animation:logoBounce 1.1s .4s both}
+@keyframes logoBounce{
+  0%{opacity:0;transform:translateY(-60px) scale(.3)}
+  50%{opacity:1;transform:translateY(0) scale(1.08)}
+  70%{transform:translateY(-14px) scale(.96)}
+  85%{transform:translateY(0) scale(1.02)}
+  100%{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){#nm img{opacity:1}}
+</style>
 </head>
 <body>
 <div class="load" id="load" role="dialog" aria-label="Loading"><div class="lt"><span id="ls">initiating</span><span>Portfolio, 2027</span></div><div class="lb"><strong id="ln" aria-live="off">000</strong><button id="en">Enter</button></div><i class="pb" id="lp"></i></div>
@@ -25,7 +44,7 @@
 <div class="hero blk" id="top">
   <p class="tag" id="tg">Designer and advertising student at Penn State.</p>
   <div>
-    <h1 id="nm" aria-label="Your Name"></h1>
+    <h1 id="nm" aria-label="Cohen Creative Studio"><img src="brand/logo.png" alt=""></h1>
     <div class="cue"><span>Brand identity, print, social and 3D</span><b aria-hidden="true"></b></div>
   </div>
 </div>
@@ -112,9 +131,6 @@ var WORK=[
 var TOOLS=[["Illustrator","Logos and vector systems"],["InDesign","Layouts and campaigns"],["Photoshop","Images and social assets"],["Blender","3D and motion studies"],["Claude","Ideas and code"],["ChatGPT","Research and drafts"],["Copilot","Quick edits"],["TikTok and LinkedIn","Where the work meets people"]];
 var $=function(s){return document.querySelector(s)};
 function mk(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h)e.innerHTML=h;return e}
-/* EDIT: your name in the big headline */
-"Your Name".split(" ").forEach(function(word,i){if(i)$("#nm").appendChild(document.createTextNode(" "));var b=mk("b");
-  word.split("").forEach(function(c){var s=mk("span");s.textContent=c;s.setAttribute("aria-hidden","true");b.appendChild(s)});$("#nm").appendChild(b)});
 TOOLS.forEach(function(t){var d=mk("div","","<strong></strong><span></span>");d.children[0].textContent=t[0];d.children[1].textContent=t[1];$("#tools").appendChild(d)});
 /* dropdown */
 var panel=$("#panel"),wb=$("#wb"),tm,openedAt=0;
@@ -165,11 +181,7 @@ function onScroll(){var vh=innerHeight,y=scrollY,p=Math.min(Math.max(y/vh,0),1);
   var r=st.getBoundingClientRect(),q=Math.min(Math.max((vh*.8-r.top)/(r.height+vh*.2),0),1),lit=q*sp.length*1.05;
   for(var i=0;i<sp.length;i++)sp[i].style.opacity=still?1:.15+.85*Math.min(Math.max(lit-i,0),1)}
 addEventListener("scroll",onScroll,{passive:true});onScroll();
-/* shrink the big name until it fits inside the window */
-function fit(){nmEl.style.fontSize="";if(nmEl.scrollWidth>nmEl.clientWidth)nmEl.style.fontSize=parseFloat(getComputedStyle(nmEl).fontSize)*nmEl.clientWidth/nmEl.scrollWidth*.96+"px"}
-addEventListener("resize",fit);if(document.fonts)document.fonts.ready.then(fit);fit();
 /* loading screen */
-Array.prototype.forEach.call(nmEl.querySelectorAll("span"),function(s,i){s.style.setProperty("--d",(.4+i*.07)+"s")});
 var ld=$("#load");
 function enter(){ld.classList.add("out");document.body.classList.add("in");if(!location.hash)document.body.style.overflow=""}
 if(location.hash||still){ld.remove();document.body.classList.add("in")}
@@ -184,7 +196,7 @@ addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&docume
 function clock(){$("#lt").textContent=new Date().toLocaleTimeString("en-GB")}clock();setInterval(clock,1000);
 </script>
 <script>
-/* mouse brush */
+/* mouse effect: top screen and footer only */
 (function(){
   var MAX=180,MIN=5,FAST=2.5,LIFE=900,FILES=[1,2,3,4,5,8,9,10,11,12,13,14,15];
   var P="#ea94ff",B="#005bff",G="#d7df27",R="#ec1c24";
@@ -196,7 +208,7 @@ function clock(){$("#lt").textContent=new Date().toLocaleTimeString("en-GB")}clo
     im.src="hover_illustrations/brush"+n+".png";imgs[n]=im});
   var c=document.createElement("canvas"),x=c.getContext("2d");
   c.setAttribute("aria-hidden","true");
-  c.style.cssText="position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:90";
+  c.style.cssText="position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:50";
   document.body.appendChild(c);
   function resize(){var d=window.devicePixelRatio||1;c.width=innerWidth*d;c.height=innerHeight*d;x.setTransform(d,0,0,d,0,0)}
   addEventListener("resize",resize);resize();
@@ -209,6 +221,7 @@ function clock(){$("#lt").textContent=new Date().toLocaleTimeString("en-GB")}clo
   var stamps=[],last=null,size=MAX,combo=null,used=0;
   addEventListener("pointermove",function(e){
     if(e.pointerType!=="mouse")return;
+    if(!e.target.closest("#top,.end")){last=null;return}
     var now=performance.now();
     if(!last||now-last.t>200){last={x:e.clientX,y:e.clientY,t:now};return}
     var dx=e.clientX-last.x,dy=e.clientY-last.y,dist=Math.hypot(dx,dy);
