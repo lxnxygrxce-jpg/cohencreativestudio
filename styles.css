@@ -129,4 +129,4 @@ form button:hover{background:#fff;color:#000}
 @media (hover:none){.tile{filter:none}.peek{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 .logo img{display:block;height:65px;width:auto}
-header{mix-blend-mode:normal;color:#000}
+
