@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your Name – Designer</title>
+<meta name="claude:search" content="A black-on-white portfolio for a digital arts and advertising student. A clean white landing screen is covered by the next section on scroll, a Work dropdown shows image tiles that turn color or play a GIF on hover, tools are shown as big tiles, and all work lives on its own page. Serif display type. Opens with a counting loader and an Enter button, then the name rises in. Similar to a Webflow studio portfolio.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,900&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<!-- On your own site, add your Adobe Fonts kit link here and Raffaella replaces the stand-in. -->
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="load" id="load" role="dialog" aria-label="Loading"><div class="lt"><span id="ls">initiating</span><span>Portfolio, 2027</span></div><div class="lb"><strong id="ln" aria-live="off">000</strong><button id="en">Enter</button></div><i class="pb" id="lp"></i></div>
+<header id="hd">
+  <a class="logo" href="#top">Your Name</a>
+  <nav aria-label="Main">
+    <button id="wb" aria-expanded="false" aria-controls="panel">Work</button>
+    <a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+<div class="panel" id="panel" role="region" aria-label="Work categories"><ul id="cats"></ul></div>
+
+<main>
+<div class="hero blk" id="top">
+  <p class="tag" id="tg">Designer and advertising student at Penn State.</p>
+  <div>
+    <h1 id="nm" aria-label="Your Name"></h1>
+    <div class="cue"><span>Brand identity, print, social and 3D</span><b aria-hidden="true"></b></div>
+  </div>
+</div>
+
+<div class="cover">
+  <section class="wht wrap who" id="about">
+    <p id="st">I’m a designer who studies advertising, so every identity I make has to look good and work hard. I like ideas with a little mischief in them.</p>
+    <div>
+      <div class="ph portrait"><span>Portrait</span></div>
+      <ul class="facts">
+        <li><b>/studying</b>B.Des. Digital Arts and Media Design and B.A. Advertising and PR, Penn State, May 2027</li>
+        <li><b>/working</b>Freelance for 6+ brands and Graphic Design Associate at The Center for Performing Arts</li>
+        <li><b>/also</b>Graphic Designer at VALLEY Magazine PR, Dean’s List</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="blk use"><div class="wrap">
+    <div class="head"><h2>Things I use</h2><p>The tools behind the work, from vector logos to 3D scenes.</p></div>
+    <div class="grid" id="tools"></div>
+    <p class="skills">Brand identity, visual storytelling, project management, team collaboration, client relations.</p>
+  </div></section>
+
+  <a class="wht wrap door" href="#work"><strong>All work</strong><p><span>Branding, print, social and 3D</span><span>Open the archive</span></p></a>
+
+  <section class="blk wrap end"><a href="#contact">Let’s work together</a><p><span>you@email.com</span><span>Local time <time id="lt"></time></span></p></section>
+</div>
+</main>
+
+<div class="peek ph" id="peek"><span>Project image</span></div>
+
+<section class="page blk" id="work-page" aria-hidden="true" aria-label="All work">
+  <div class="bar"><b>Work</b><button id="wx">Close</button></div>
+  <div class="wrap">
+    <div class="head2"><h2>All work</h2><div class="tabs" id="tabs" role="group" aria-label="Filter by medium"></div></div>
+    <div class="rows" id="rows"></div>
+  </div>
+</section>
+
+<article class="page wht case" id="case" aria-hidden="true" aria-label="Case study">
+  <div class="bar"><b id="cbar"></b><button id="cx">Back to work</button></div>
+  <div class="wrap">
+    <h3 id="ct"></h3><div class="meta" id="cm"></div>
+    <div class="ph cvr"><span>Hero image</span></div>
+    <div class="body" id="cb"></div><div class="shots" id="cs"></div>
+  </div>
+  <button class="next" id="cn"></button>
+</article>
+
+<section class="page wht" id="contact-page" aria-hidden="true" aria-label="Contact">
+  <div class="bar"><b>Contact</b><button id="kx">Close</button></div>
+  <div class="wrap contact">
+    <h3>Say hello.</h3>
+    <div>
+      <p>Tell me about the brand, the campaign or the odd idea. I reply within a few days.</p>
+      <a class="mail" href="mailto:you@email.com">you@email.com</a>
+      <ul><li><a href="#contact">LinkedIn</a></li><li><a href="#contact">TikTok</a></li><li><a href="#contact">Instagram</a></li></ul>
+    </div>
+    <form id="form">
+      <label>Your name<input name="n" required autocomplete="name"></label>
+      <label>Your email<input name="e" type="email" required autocomplete="email"></label>
+      <label>What do you need<select name="t"><option>Brand identity</option><option>Print</option><option>Social</option><option>3D</option><option>Something else</option></select></label>
+      <label>Project details<textarea name="m" required></textarea></label>
+      <button>Open in my email app</button>
+    </form>
+  </div>
+</section>
+
+<script>
+/* EDIT: dropdown tiles. Put image paths in still and gif. The tile is gray at rest, turns color on hover, and plays the gif. */
+var CATS=[
+{n:"Branding",c:"#ff3b00",still:"",gif:""},
+{n:"Print",c:"#1f3bff",still:"",gif:""},
+{n:"Social",c:"#ffe600",still:"",gif:""},
+{n:"3D",c:"#00c46a",still:"",gif:""},
+{n:"All work",c:"#000000",still:"",gif:""}];
+/* EDIT: your projects */
+var WORK=[
+{id:"performing-arts",title:"Season campaign",client:"The Center for Performing Arts",medium:"Print",year:"2025",tools:"InDesign, Illustrator",line:"Billboards, flyers and digital for 15+ performances a year.",problem:"The legacy brand looked different on every surface.",solution:"I modernized the identity and built one flexible system for every format.",result:"A consistent season across billboards, print and digital."},
+{id:"indie-brands",title:"Independent brands",client:"Freelance",medium:"Branding",year:"2025 – now",tools:"Illustrator, Photoshop",line:"Custom identities for 6+ brands.",problem:"Small brands need a look that feels like them and fits a budget.",solution:"I take each project from ideation to a print and digital package.",result:"Six brands and counting."},
+{id:"arts-social",title:"Arts and Architecture social",client:"Penn State",medium:"Social",year:"2024 – 2025",tools:"Photoshop, photography",line:"15+ campaigns, an estimated 30K+ impressions.",problem:"Content had to stay on brand across many channels.",solution:"I shot 20+ photos a week and designed campaigns around them.",result:"More visibility and a steady visual standard."},
+{id:"valley-pr",title:"Fundraising and PR assets",client:"VALLEY Magazine",medium:"Print",year:"2026",tools:"Illustrator, InDesign",line:"Promo pieces for fundraising and weekly campaigns.",problem:"Each campaign needs its own concept in the magazine’s voice.",solution:"I develop themes with the PR team and finish the assets.",result:"Ongoing. Swap in your best piece."},
+{id:"blender-lab",title:"3D experiments",client:"Personal",medium:"3D",year:"2025 – now",tools:"Blender",line:"Brand assets turned into objects.",problem:"I wanted to see how far 3D could push a brand.",solution:"Small studies in form, light and texture.",result:"Add your favorite renders."}];
+var TOOLS=[["Illustrator","Logos and vector systems"],["InDesign","Layouts and campaigns"],["Photoshop","Images and social assets"],["Blender","3D and motion studies"],["Claude","Ideas and code"],["ChatGPT","Research and drafts"],["Copilot","Quick edits"],["TikTok and LinkedIn","Where the work meets people"]];
+var $=function(s){return document.querySelector(s)};
+function mk(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h)e.innerHTML=h;return e}
+/* EDIT: your name in the big headline. Each word stays on one line. */
+"Your Name".split(" ").forEach(function(word,i){if(i)$("#nm").appendChild(document.createTextNode(" "));var b=mk("b");
+  word.split("").forEach(function(c){var s=mk("span");s.textContent=c;s.setAttribute("aria-hidden","true");b.appendChild(s)});$("#nm").appendChild(b)});
+TOOLS.forEach(function(t){var d=mk("div","","<strong></strong><span></span>");d.children[0].textContent=t[0];d.children[1].textContent=t[1];$("#tools").appendChild(d)});
+/* dropdown */
+var panel=$("#panel"),wb=$("#wb"),tm,openedAt=0;
+function pOpen(o){panel.classList.toggle("open",o);wb.setAttribute("aria-expanded",o)}
+function cnt(m){return WORK.filter(function(w){return w.medium===m}).length}
+CATS.forEach(function(k){var all=k.n==="All work",n=all?WORK.length:cnt(k.n),li=mk("li"),a=mk("a");
+  a.href="#work-"+(all?"all":k.n.toLowerCase());a.innerHTML='<span class="t"></span><span class="tile" aria-hidden="true"><i></i></span><small></small>';
+  a.children[0].textContent=k.n;a.children[2].textContent=n+(n===1?" project":" projects");
+  var tl=a.children[1];tl.style.setProperty("--c",k.c);if(k.still)tl.style.setProperty("--still","url("+k.still+")");if(k.gif)tl.style.setProperty("--gif","url("+k.gif+")");
+  if(!k.still&&!k.gif)tl.firstChild.textContent="Still and GIF";
+  li.appendChild(a);$("#cats").appendChild(li)});
+function hold(){clearTimeout(tm)}function drop(){tm=setTimeout(function(){pOpen(false)},200)}
+/* a tap fires mouseenter and then click, so don't close a menu that only just opened */
+wb.onclick=function(){pOpen(!panel.classList.contains("open")||Date.now()-openedAt<600)};
+[wb,panel].forEach(function(e){e.addEventListener("mouseenter",function(){hold();if(e===wb){openedAt=Date.now();pOpen(true)}});e.addEventListener("mouseleave",drop)});
+$(".logo").onclick=function(e){e.preventDefault();scrollTo(0,0)};
+/* work page */
+var cur="All";
+function tabs(){var f=$("#tabs");f.innerHTML="";["All"].concat(CATS.slice(0,4).map(function(c){return c.n})).forEach(function(m){var b=mk("button");b.textContent=m;b.setAttribute("aria-pressed",m===cur);b.onclick=function(){location.hash="work-"+m.toLowerCase()};f.appendChild(b)})}
+var peek=$("#peek"),px=0,py=0,tx=0,ty=0;
+function rows(){var r=$("#rows");r.innerHTML="";WORK.filter(function(w){return cur==="All"||w.medium===cur}).forEach(function(w,i){
+  var b=mk("button","row","<strong></strong><em></em><small></small>");b.children[0].textContent=w.title;b.children[1].textContent="[00"+(i+1)+"] "+w.medium+", "+w.year;b.children[2].textContent=w.line;
+  b.onclick=function(){peek.classList.remove("on");location.hash=w.id};b.addEventListener("mouseenter",function(){pic(peek,"images/"+w.id+"-cover.jpg");peek.classList.add("on")});b.addEventListener("mouseleave",function(){peek.classList.remove("on")});r.appendChild(b)})}
+addEventListener("mousemove",function(e){tx=e.clientX+28;ty=e.clientY-160});
+(function lp(){px+=(tx-px)*.14;py+=(ty-py)*.14;peek.style.transform="translate("+px+"px,"+py+"px) rotate("+((tx-px)*.05)+"deg)";requestAnimationFrame(lp)})();
+/* images: shows the file if it exists, otherwise keeps the placeholder box */
+function pic(el,src){if(!el.dataset.label)el.dataset.label=el.innerHTML;el.dataset.src=src;el.style.background="";el.innerHTML=el.dataset.label;
+  var i=new Image();i.onload=function(){if(el.dataset.src!==src)return;el.style.background="url('"+src+"') center/cover";el.innerHTML=""};i.src=src}
+pic($(".portrait"),"images/portrait.jpg");
+/* case + contact */
+function fill(w){pic($(".cvr"),"images/"+w.id+"-cover.jpg");$("#cbar").textContent=w.client;$("#ct").textContent=w.title;var m=$("#cm");m.innerHTML="";[["Medium",w.medium],["Year",w.year],["Tools",w.tools]].forEach(function(p){var d=mk("div","","<b></b><span></span>");d.children[0].textContent=p[0];d.children[1].textContent=p[1];m.appendChild(d)});
+  var b=$("#cb");b.innerHTML="<div></div><div></div>";[["The problem",w.problem],["The solution",w.solution],["The result",w.result]].forEach(function(p,i){var d=mk("div","","<h4></h4><p></p>");d.children[0].textContent=p[0];d.children[1].textContent=p[1];b.children[i?1:0].appendChild(d)});
+  var s=$("#cs");s.innerHTML="";for(var i=1;i<=3;i++){var im=mk("div","ph","<span>Image "+i+"</span>");s.appendChild(im);pic(im,"images/"+w.id+"-"+i+".jpg")}
+  var n=WORK[(WORK.indexOf(w)+1)%WORK.length];$("#cn").innerHTML="Next project<strong></strong>";$("#cn strong").textContent=n.title;$("#cn").onclick=function(){location.hash=n.id}}
+function show(p,o){p.classList.toggle("open",o);p.setAttribute("aria-hidden",!o);if(o)p.scrollTop=0}
+function sync(){var h=location.hash.slice(1),w=WORK.filter(function(x){return x.id===h})[0],isW=/^work/.test(h),isK=h==="contact";
+  if(w)fill(w);if(isW){var k=h.slice(5).replace("-","");cur=CATS.slice(0,4).map(function(c){return c.n}).filter(function(m){return m.toLowerCase()===k})[0]||"All";tabs();rows()}
+  show($("#work-page"),isW);show($("#case"),!!w);show($("#contact-page"),isK);document.body.style.overflow=(isW||w||isK)?"hidden":"";pOpen(false);
+  if(w)$("#cx").focus();else if(isW)$("#wx").focus();else if(isK)$("#kx").focus()}
+tabs();rows();addEventListener("hashchange",sync);sync();
+$("#wx").onclick=$("#kx").onclick=function(){location.hash="top"};$("#cx").onclick=function(){location.hash="work"};
+addEventListener("keydown",function(e){if(e.key!=="Escape")return;if(panel.classList.contains("open"))pOpen(false);else if($("#case").classList.contains("open"))location.hash="work";else if(/^#(work|contact)/.test(location.hash))location.hash="top"});
+$("#form").onsubmit=function(e){e.preventDefault();var f=e.target;location.href="mailto:you@email.com?subject="+encodeURIComponent(f.t.value+" project from "+f.n.value)+"&body="+encodeURIComponent(f.m.value+"\n\n"+f.n.value+"\n"+f.e.value)};
+/* scroll: the white section covers the hero while the name shrinks away; the statement lights up word by word */
+var st=$("#st"),words=st.textContent.split(" ");st.innerHTML="";words.forEach(function(w){var s=mk("span");s.textContent=w+" ";st.appendChild(s)});
+var sp=st.children,nmEl=$("#nm"),tg=$("#tg"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function onScroll(){var vh=innerHeight,y=scrollY,p=Math.min(Math.max(y/vh,0),1);
+  if(!still){nmEl.style.transform="scale("+(1-p*.22)+") translateY("+(-p*10)+"vh)";nmEl.style.opacity=1-p*.9;tg.style.opacity=1-p*1.4}
+  var r=st.getBoundingClientRect(),q=Math.min(Math.max((vh*.8-r.top)/(r.height+vh*.2),0),1),lit=q*sp.length*1.05;
+  for(var i=0;i<sp.length;i++)sp[i].style.opacity=still?1:.15+.85*Math.min(Math.max(lit-i,0),1)}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+/* shrink the big name until it fits inside the window */
+function fit(){nmEl.style.fontSize="";if(nmEl.scrollWidth>nmEl.clientWidth)nmEl.style.fontSize=parseFloat(getComputedStyle(nmEl).fontSize)*nmEl.clientWidth/nmEl.scrollWidth*.96+"px"}
+addEventListener("resize",fit);if(document.fonts)document.fonts.ready.then(fit);fit();
+/* load-in: counter, then Enter, then the loader lifts and the name rises letter by letter */
+Array.prototype.forEach.call(nmEl.querySelectorAll("span"),function(s,i){s.style.setProperty("--d",(.4+i*.07)+"s")});
+var ld=$("#load");
+function enter(){ld.classList.add("out");document.body.classList.add("in");if(!location.hash)document.body.style.overflow=""}
+if(location.hash||still){ld.remove();document.body.classList.add("in")}
+else{document.body.style.overflow="hidden";var t0=performance.now();
+  (function tick(n){var t=Math.max(0,Math.min((n-t0)/2200,1)),v=Math.round(100*(1-Math.pow(1-t,2.4)));$("#ln").textContent=("000"+v).slice(-3);$("#lp").style.setProperty("--p",v+"%");
+    if(t<1)requestAnimationFrame(tick);else{$("#ls").textContent="ready";ld.classList.add("ready");$("#en").focus()}})(t0);
+  $("#en").onclick=enter}
+/* page transitions open and close as a circle from the last click or the focused link */
+function origin(x,y){var r=document.documentElement.style;r.setProperty("--cx",x+"px");r.setProperty("--cy",y+"px")}
+addEventListener("pointerdown",function(e){origin(e.clientX,e.clientY)},true);
+addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&document.activeElement&&document.activeElement.getBoundingClientRect){var b=document.activeElement.getBoundingClientRect();origin(b.left+b.width/2,b.top+b.height/2)}},true);
+function clock(){$("#lt").textContent=new Date().toLocaleTimeString("en-GB")}clock();setInterval(clock,1000);
+</script>
+</body>
+</html>
