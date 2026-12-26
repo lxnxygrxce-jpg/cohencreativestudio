@@ -8,11 +8,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,900&family=Raleway:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://use.typekit.net/kuq3fle.css">
 <link rel="stylesheet" href="styles.css">
+<style>.logo img{display:block;height:36px;width:auto;filter:brightness(0) invert(1)}</style>
 </head>
 <body>
 <div class="load" id="load" role="dialog" aria-label="Loading"><div class="lt"><span id="ls">initiating</span><span>Portfolio, 2027</span></div><div class="lb"><strong id="ln" aria-live="off">000</strong><button id="en">Enter</button></div><i class="pb" id="lp"></i></div>
 <header id="hd">
-  <a class="logo" href="#top"><img src="brand/logo.png" alt="Your Name"></a>
+  <a class="logo" href="#top"><img src="brand/logo.png" alt="Cohen Creative Studio"></a>
   <nav aria-label="Main">
     <button id="wb" aria-expanded="false" aria-controls="panel">Work</button>
     <a href="#about">About</a><a href="#contact">Contact</a>
@@ -182,104 +183,86 @@ addEventListener("pointerdown",function(e){origin(e.clientX,e.clientY)},true);
 addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&document.activeElement&&document.activeElement.getBoundingClientRect){var b=document.activeElement.getBoundingClientRect();origin(b.left+b.width/2,b.top+b.height/2)}},true);
 function clock(){$("#lt").textContent=new Date().toLocaleTimeString("en-GB")}clock();setInterval(clock,1000);
 </script>
-  <script>
+<script>
+/* mouse brush */
 (function(){
-  var MAX = 180, MIN = 5, FAST = 2.5, LIFE = 900;
-  var FILES = [1,2,3,4,5,8,9,10,11,12,13,14,15];
-  var P = "#ea94ff", B = "#005bff", G = "#d7df27", R = "#ec1c24";
-  var SETS = [{c:[P,B,R], n:[8,9,15,3,4,12]}, {c:[G,B], n:[1,5,8]}, {c:[G,P], n:[1,5,9]}];
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  var imgs = {};
-  FILES.forEach(function(n){ imgs[n] = new Image(); imgs[n].src = "hover_illustrations/random_illustrations-02" + n + ".png"; });
-  var c = document.createElement("canvas"), x = c.getContext("2d");
-  c.setAttribute("aria-hidden", "true");
-  c.style.cssText = "position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:90";
+  var MAX=180,MIN=5,FAST=2.5,LIFE=900,FILES=[1,2,3,4,5,8,9,10,11,12,13,14,15];
+  var P="#ea94ff",B="#005bff",G="#d7df27",R="#ec1c24";
+  var SETS=[{c:[P,B,R],n:[8,9,15,3,4,12]},{c:[G,B],n:[1,5,8]},{c:[G,P],n:[1,5,9]}];
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var imgs={};
+  FILES.forEach(function(n){var im=new Image();
+    im.onerror=function(){im.onerror=null;im.src="hover_illustrations/random_illustrations-"+("0"+(n+1)).slice(-2)+".png"};
+    im.src="hover_illustrations/brush"+n+".png";imgs[n]=im});
+  var c=document.createElement("canvas"),x=c.getContext("2d");
+  c.setAttribute("aria-hidden","true");
+  c.style.cssText="position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:90";
   document.body.appendChild(c);
-  function resize(){ var d = window.devicePixelRatio || 1; c.width = innerWidth*d; c.height = innerHeight*d; x.setTransform(d,0,0,d,0,0); }
-  addEventListener("resize", resize); resize();
-
-  var bags = {};
-  function deal(list) {   // uses every item once before reshuffling
-    var key = JSON.stringify(list), bag = bags[key];
-    if (!bag || !bag.q.length) {
-      var q = list.slice().sort(function(){ return Math.random() - 0.5; });
-      if (bag && JSON.stringify(q[q.length-1]) === bag.last) q.unshift(q.pop());
-      bag = bags[key] = {q: q};
-    }
-    var v = bag.q.pop(); bag.last = JSON.stringify(v); return v;
-  }
-  function pick(list){ return list[Math.floor(Math.random()*list.length)]; }
-
-  var stamps = [], last = null, size = MAX, combo = null, used = 0;
-
-  addEventListener("pointermove", function(e){
-    if (e.pointerType !== "mouse") return;
-    var now = performance.now();
-    if (!last || now - last.t > 200) { last = {x:e.clientX, y:e.clientY, t:now}; return; }
-    var dx = e.clientX - last.x, dy = e.clientY - last.y, dist = Math.hypot(dx, dy);
-    var speed = dist / Math.max(now - last.t, 1);
-    size += (MAX - (MAX - MIN) * Math.min(speed / FAST, 1) - size) * 0.2;
-    var gap = Math.max(size * 0.5, 8);
-    if (dist < gap) return;
-    var steps = Math.floor(dist / gap);
-    for (var s = 1; s <= steps; s++) {
-      if (!combo || ++used > 10) { combo = deal(SETS); used = 1; }
-      var img = imgs[deal(Math.random() < 0.12 ? [2,10,11,13,14] : combo.n)];
-      var px = last.x + dx*s/steps, py = last.y + dy*s/steps;
-      if (Math.random() < 0.6) {   // dot or sparkle beside the path
-        var off = (Math.random() < 0.5 ? -1 : 1) * (size * (0.35 + Math.random()*0.35) + 8);
-        stamps.push({x: px - dy/dist*off, y: py + dx/dist*off, t: now,
-          size: 5 + Math.random() * Math.max(size*0.15, 6), color: pick(combo.c),
-          spark: Math.random() < 0.6, pts: pick([4,4,6,8]), open: Math.random() < 0.5});
+  function resize(){var d=window.devicePixelRatio||1;c.width=innerWidth*d;c.height=innerHeight*d;x.setTransform(d,0,0,d,0,0)}
+  addEventListener("resize",resize);resize();
+  var bags={};
+  function deal(list){var key=JSON.stringify(list),bag=bags[key];
+    if(!bag||!bag.q.length){var q=list.slice().sort(function(){return Math.random()-.5});
+      if(bag&&JSON.stringify(q[q.length-1])===bag.last)q.unshift(q.pop());bag=bags[key]={q:q}}
+    var v=bag.q.pop();bag.last=JSON.stringify(v);return v}
+  function pick(l){return l[Math.floor(Math.random()*l.length)]}
+  var stamps=[],last=null,size=MAX,combo=null,used=0;
+  addEventListener("pointermove",function(e){
+    if(e.pointerType!=="mouse")return;
+    var now=performance.now();
+    if(!last||now-last.t>200){last={x:e.clientX,y:e.clientY,t:now};return}
+    var dx=e.clientX-last.x,dy=e.clientY-last.y,dist=Math.hypot(dx,dy);
+    size+=(MAX-(MAX-MIN)*Math.min(dist/Math.max(now-last.t,1)/FAST,1)-size)*.2;
+    var gap=Math.max(size*.5,8);
+    if(dist<gap)return;
+    var steps=Math.floor(dist/gap);
+    for(var s=1;s<=steps;s++){
+      if(!combo||++used>10){combo=deal(SETS);used=1}
+      var img=imgs[deal(Math.random()<.12?[2,10,11,13,14]:combo.n)];
+      var px=last.x+dx*s/steps,py=last.y+dy*s/steps;
+      if(Math.random()<.6){
+        var off=(Math.random()<.5?-1:1)*(size*(.35+Math.random()*.35)+8);
+        stamps.push({x:px-dy/dist*off,y:py+dx/dist*off,t:now,size:5+Math.random()*Math.max(size*.15,6),color:pick(combo.c),
+          spark:Math.random()<.6,pts:pick([4,4,6,8]),open:Math.random()<.5});
       }
-      var trail = Math.random() < 0.65, spread = trail ? 0 : size * 1.6;
-      stamps.push({trail: trail, img: img, t: now,
-        x: px + (Math.random() - 0.5) * spread, y: py + (Math.random() - 0.5) * spread,
-        size: Math.max(24, Math.min(MAX, size * (0.7 + Math.random()*0.5)))});
+      var trail=Math.random()<.65,spread=trail?0:size*1.6;
+      stamps.push({trail:trail,img:img,t:now,x:px+(Math.random()-.5)*spread,y:py+(Math.random()-.5)*spread,
+        size:Math.max(24,Math.min(MAX,size*(.7+Math.random()*.5)))});
     }
-    last = {x:e.clientX, y:e.clientY, t:now};
+    last={x:e.clientX,y:e.clientY,t:now};
   });
-
-  function draw() {
-    var now = performance.now();
-    x.clearRect(0, 0, innerWidth, innerHeight);
-    stamps = stamps.filter(function(p){ return now - p.t < LIFE; });
+  (function draw(){
+    var now=performance.now();
+    x.clearRect(0,0,innerWidth,innerHeight);
+    stamps=stamps.filter(function(p){return now-p.t<LIFE});
     stamps.forEach(function(p){
-      var age = (now - p.t) / LIFE;
-      x.globalAlpha = 1 - age;
-      if (p.color) {
+      var age=(now-p.t)/LIFE;
+      x.globalAlpha=1-age;
+      if(p.color){
         x.beginPath();
-        if (p.spark) {
-          var q = (5 + Math.min(p.size, 12) * 0.35) * (0.8 + 0.3 * Math.sin(now/70 + p.x));
-          for (var j = 0; j < p.pts * 2; j++) {
-            var rad = j % 2 ? q * (p.open ? 0.24 : 0.14) : (p.pts > 4 && j % 4 === 2 ? q * 0.55 : q);
-            var a = j * Math.PI / p.pts - Math.PI / 2;
-            x.lineTo(p.x + Math.cos(a) * rad, p.y + Math.sin(a) * rad);
+        if(p.spark){
+          var q=(5+Math.min(p.size,12)*.35)*(.8+.3*Math.sin(now/70+p.x));
+          for(var j=0;j<p.pts*2;j++){
+            var rad=j%2?q*(p.open?.24:.14):(p.pts>4&&j%4===2?q*.55:q),a=j*Math.PI/p.pts-Math.PI/2;
+            x.lineTo(p.x+Math.cos(a)*rad,p.y+Math.sin(a)*rad);
           }
-          x.closePath();
-          x.fillStyle = x.strokeStyle = "#000";
-          if (p.open) x.stroke(); else x.fill();
-        } else {
-          x.fillStyle = p.color;
-          x.arc(p.x, p.y, p.size/2, 0, Math.PI*2);
-          x.fill();
-        }
+          x.closePath();x.fillStyle=x.strokeStyle="#000";
+          if(p.open)x.stroke();else x.fill();
+        }else{x.fillStyle=p.color;x.arc(p.x,p.y,p.size/2,0,Math.PI*2);x.fill()}
         return;
       }
-      var w = p.img.naturalWidth, h = p.img.naturalHeight;
-      if (!w) return;
-      var k = p.size / Math.max(w, h);
-      if (!p.trail) {   // pop in, hold, shrink
-        var u = Math.min(age / 0.25, 1) - 1;
-        k *= Math.max(age > 0.65 ? (1 - age) / 0.35 : 1 + 2.7*u*u*u + 1.7*u*u, 0);
-        x.globalAlpha = 1;
+      var w=p.img.naturalWidth,h=p.img.naturalHeight;
+      if(!w)return;
+      var k=p.size/Math.max(w,h);
+      if(!p.trail){
+        var u=Math.min(age/.25,1)-1;
+        k*=Math.max(age>.65?(1-age)/.35:1+2.7*u*u*u+1.7*u*u,0);
+        x.globalAlpha=1;
       }
-      x.drawImage(p.img, p.x - w*k/2, p.y - h*k/2, w*k, h*k);
+      x.drawImage(p.img,p.x-w*k/2,p.y-h*k/2,w*k,h*k);
     });
     requestAnimationFrame(draw);
-  }
-  draw();
+  })();
 })();
 </script>
 </body>
