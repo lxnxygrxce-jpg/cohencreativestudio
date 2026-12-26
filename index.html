@@ -362,5 +362,83 @@ function clock(){$("#lt").textContent=new Date().toLocaleTimeString("en-GB")}clo
   addEventListener("hashchange",route);route();move();
 })();
 </script>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,500;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+/* big headings stay Rafaella; subheadings are bold Raleway */
+#tools strong,.body h4,.card b,#info .facts b,#about-page .facts b{font-family:var(--ui);font-weight:800;letter-spacing:0;opacity:1}
+#tools strong{font-size:clamp(20px,2vw,30px);line-height:1.15}
+#info .facts b,#about-page .facts b{font-size:20px;margin-bottom:6px}
+
+/* nav: plain colors instead of the invert effect */
+header{mix-blend-mode:normal;color:#000;transition:background .2s,color .2s}
+header .logo img{filter:brightness(0)}
+header.blue{color:#fff}
+header.blue .logo img{filter:brightness(0) invert(1)}
+header:has([aria-expanded="true"]){color:#000;background:transparent!important}
+header:has([aria-expanded="true"]) .logo img{filter:brightness(0)}
+
+.card{box-shadow:0 22px 34px rgba(0,0,0,.38)}
+
+/* see all work */
+.cover .door{position:relative;overflow:hidden;padding-top:140px;padding-bottom:140px;cursor:default}
+.door b{position:relative;z-index:1;cursor:pointer;background:none;color:#000;border-radius:0;padding:0 0 6px;border-bottom:3px solid #000;font:800 clamp(28px,4vw,52px) var(--ui)}
+.door:hover b{background:none}
+.door img{position:absolute;pointer-events:none;object-fit:contain;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{opacity:0;transform:scale(0)}}
+
+/* footer: two lines that always fit */
+.cover .end a{width:100%;font-size:100px;line-height:1;letter-spacing:-.02em;font-style:normal}
+.end a span{display:block;width:max-content;white-space:nowrap}
+.end a .l1{font-family:var(--ui);font-style:italic;font-weight:500}
+.end a .l2{font-family:var(--display);font-weight:700;padding-bottom:.1em}
+</style>
+<script>
+(function(){
+  var head=$("#hd"),flood=$("#flood"),wheel=$("#wheel"),info=$("#info"),big=$("#nm"),link=$(".end a"),door=$(".door"),word=door.querySelector("b");
+
+  /* blue grows from the middle of the large logo; nav colors follow */
+  function paint(){
+    var r=(big.querySelector("img")||big).getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    var g=Math.min(Math.max(scrollY/(innerHeight*.8),0),1),R=g*Math.hypot(innerWidth,innerHeight)*1.1;
+    flood.style.clipPath="circle("+R+"px at "+cx+"px "+cy+"px)";
+    var y=50,w=wheel.getBoundingClientRect(),n=info.getBoundingClientRect();
+    var blue=R>Math.hypot(cx,cy-y)&&w.bottom>y;
+    head.classList.toggle("blue",blue);
+    head.style.background=w.top>y?"transparent":blue?"#005bff":(n.top<=y&&n.bottom>y)?"#d7df27":"#fff";
+  }
+  addEventListener("scroll",paint,{passive:true});addEventListener("resize",paint);paint();
+
+  /* footer */
+  link.innerHTML='<span class="l1">Let’s creatively</span><span class="l2">collaborate</span>';
+  function fit(){
+    Array.prototype.forEach.call(link.children,function(s){
+      s.style.fontSize="100px";
+      s.style.fontSize=Math.min(100*link.clientWidth/s.offsetWidth*.97,innerHeight*.36)+"px";
+    });
+  }
+  addEventListener("resize",fit);document.fonts.ready.then(fit);setTimeout(fit,1500);fit();
+
+  /* drawings pop up around "See all work" */
+  var list=[8,9,15,3,4,10,12,1,5,14];
+  function on(){
+    if(door.querySelector("img"))return;
+    var w=door.clientWidth,h=door.clientHeight;
+    list.forEach(function(n,i){
+      var im=new Image(),size=Math.min(60+Math.random()*80,w*.22),a=i/list.length*Math.PI*2;
+      im.alt="";
+      im.onerror=function(){im.onerror=null;im.src="hover_illustrations/random_illustrations-"+("0"+(n+1)).slice(-2)+".png"};
+      im.src="hover_illustrations/brush"+n+".png";
+      im.style.width=im.style.height=size+"px";
+      im.style.left=(w/2+Math.cos(a)*w*.33-size/2+(Math.random()-.5)*40)+"px";
+      im.style.top=(h/2+Math.sin(a)*h*.34-size/2+(Math.random()-.5)*30)+"px";
+      im.style.animationDelay=i*.04+"s";
+      door.appendChild(im);
+    });
+  }
+  function off(){Array.prototype.forEach.call(door.querySelectorAll("img"),function(i){i.remove()})}
+  word.addEventListener("mouseenter",on);word.addEventListener("mouseleave",off);
+  door.addEventListener("focus",on);door.addEventListener("blur",off);door.addEventListener("click",off);
+})();
+</script>
 </body>
 </html>
