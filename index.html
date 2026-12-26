@@ -278,5 +278,89 @@ function clock(){$("#lt").textContent=new Date().toLocaleTimeString("en-GB")}clo
   })();
 })();
 </script>
+  <style>
+:root{--blue:#005bff;--lime:#d7df27}
+.cover{margin-top:100svh;background:var(--blue);border:0}
+#flood{position:absolute;inset:0;z-index:5;background:var(--blue);color:#fff;display:grid;align-content:center;padding:90px 4vw 30px;clip-path:circle(0 at 60px 50px)}
+#flood #st{font-size:clamp(30px,min(6.4vw,11svh),130px);width:100%}
+#wheel{position:relative;height:clamp(340px,70svh,620px);overflow:hidden;background:var(--blue)}
+.card{position:absolute;left:50%;top:12%;width:clamp(180px,24vw,340px);aspect-ratio:4/5;border:0;border-radius:22px;padding:0;cursor:pointer;background:#fff;overflow:hidden;font:inherit}
+.card .ph{position:absolute;inset:0;border:0}
+.card b{position:absolute;left:12px;right:12px;bottom:12px;background:#000;color:#fff;border-radius:99px;padding:6px 12px;font-weight:500;font-size:14px}
+#info{background:var(--lime);color:#000;border-radius:40px 40px 0 0;padding-top:64px;padding-bottom:64px}
+#info .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+#info .facts li{border-top:1.5px solid #000;border-bottom:0}
+#tools img{width:64px;height:64px;object-fit:contain;align-self:flex-start}
+#tools div:hover img{background:#fff;border-radius:10px;padding:6px}
+.cover .door{background:#fff;text-align:center;padding-top:64px;padding-bottom:64px}
+.door b{display:inline-block;background:var(--blue);color:#fff;border-radius:99px;padding:18px 48px;font:500 22px var(--ui)}
+.door:hover b{background:#000}
+.cover .end{min-height:100svh;background:#fff;color:#000;display:flex;flex-direction:column;justify-content:space-between}
+.cover .end a{font-size:clamp(64px,17vw,340px);margin:auto 0}
+#about-page .wrap{padding-top:48px;padding-bottom:64px}
+#about-page p{font:600 clamp(28px,4vw,60px)/1.1 var(--display)}
+#about-page .portrait{max-width:420px}
+</style>
+<script>
+(function(){
+  var hero=$("#top"),st=$("#st"),about=$("#about"),cover=$(".cover");
+  var facts=about.querySelector(".facts"),portrait=about.querySelector(".portrait");
+
+  /* about becomes its own page */
+  var page=mk("section","page wht",'<div class="bar"><b>About</b><button>Close</button></div><div class="wrap"></div>');
+  page.id="about-page";
+  var box=page.lastChild,p=mk("p");p.textContent=st.textContent;
+  box.appendChild(portrait);box.appendChild(p);box.appendChild(facts.cloneNode(true));
+  document.body.appendChild(page);
+  page.querySelector("button").onclick=function(){location.hash="top"};
+
+  /* blue circle with your statement */
+  var flood=mk("div");flood.id="flood";flood.appendChild(st);hero.appendChild(flood);
+  flood.addEventListener("pointermove",function(e){e.stopPropagation()});
+
+  /* work wheel */
+  var wheel=mk("section");wheel.id="wheel";wheel.setAttribute("aria-label","Selected work");
+  var cards=WORK.concat(WORK).map(function(w){
+    var c=mk("button","card",'<div class="ph"><span></span></div><b></b>');
+    c.querySelector("span").textContent=w.medium;c.lastChild.textContent=w.title;
+    c.onclick=function(){location.hash=w.id};
+    pic(c.firstChild,"images/"+w.id+"-cover.jpg");wheel.appendChild(c);return c;
+  });
+  var info=mk("section","wrap");info.id="info";info.appendChild(facts);
+  cover.insertBefore(wheel,about);cover.insertBefore(info,about);about.remove();
+
+  /* tools: put logo files in a folder called tool_logos */
+  var tools=$("#tools");tools.innerHTML="";
+  [["Illustrator","Logos and vector systems","illustrator"],["InDesign","Layouts and campaigns","indesign"],["Photoshop","Images and social assets","photoshop"],["Blender","3D and motion studies","blender"],["Claude","Ideas and code","claude"],["Drawing and sketching","Where every idea starts","sketch"],["TikTok","Where the work meets people","tiktok"],["LinkedIn","Sharing the process","linkedin"]].forEach(function(t){
+    var d=mk("div","","<strong></strong><span></span>");d.firstChild.textContent=t[0];d.lastChild.textContent=t[1];
+    var i=new Image();i.alt="";i.onload=function(){d.insertBefore(i,d.firstChild)};i.src="tool_logos/"+t[2]+".png";
+    tools.appendChild(d);
+  });
+
+  $(".door").innerHTML="<b>See all work</b>";
+  $(".end a").textContent="Cool things start with Cohen";
+
+  var logo=$("header .logo");
+  function move(){
+    var r=logo.getBoundingClientRect(),g=Math.min(scrollY/(innerHeight*.8),1);
+    flood.style.clipPath="circle("+g*Math.hypot(innerWidth,innerHeight)*1.1+"px at "+(r.left+r.width/2)+"px "+(r.top+r.height/2)+"px)";
+    flood.style.visibility=g?"visible":"hidden";
+    Array.prototype.forEach.call(st.children,function(s){s.style.opacity=1});
+    var gapX=Math.min(Math.max(innerWidth*.27,210),380),total=gapX*cards.length;
+    var shift=(innerHeight-wheel.getBoundingClientRect().top)*.7;
+    cards.forEach(function(c,i){
+      var x=((i*gapX-shift)%total+total*1.5)%total-total/2,d=x/innerWidth;
+      c.style.transform="translate(-50%,0) translate("+x+"px,"+d*d*160+"px) perspective(900px) rotateY("+(-d*40)+"deg) rotate("+d*14+"deg)";
+    });
+  }
+  addEventListener("scroll",move,{passive:true});addEventListener("resize",move);
+
+  function route(){
+    var on=location.hash==="#about";show(page,on);
+    if(on){document.body.style.overflow="hidden";page.querySelector("button").focus()}
+  }
+  addEventListener("hashchange",route);route();move();
+})();
+</script>
 </body>
 </html>
