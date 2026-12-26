@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Your Name – Designer</title>
-<meta name="claude:search" content="A black-on-white portfolio for a digital arts and advertising student. A clean white landing screen is covered by the next section on scroll, a Work dropdown shows image tiles that turn color or play a GIF on hover, tools are shown as big tiles, and all work lives on its own page. Serif display type. Opens with a counting loader and an Enter button, then the name rises in. Similar to a Webflow studio portfolio.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,900&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
-<!-- On your own site, add your Adobe Fonts kit link here and Raffaella replaces the stand-in. -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,900&family=Raleway:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://use.typekit.net/kuq3fle.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -95,7 +94,7 @@
 </section>
 
 <script>
-/* EDIT: dropdown tiles. Put image paths in still and gif. The tile is gray at rest, turns color on hover, and plays the gif. */
+/* EDIT: dropdown tiles. Put image paths in still and gif. */
 var CATS=[
 {n:"Branding",c:"#ff3b00",still:"",gif:""},
 {n:"Print",c:"#1f3bff",still:"",gif:""},
@@ -112,7 +111,7 @@ var WORK=[
 var TOOLS=[["Illustrator","Logos and vector systems"],["InDesign","Layouts and campaigns"],["Photoshop","Images and social assets"],["Blender","3D and motion studies"],["Claude","Ideas and code"],["ChatGPT","Research and drafts"],["Copilot","Quick edits"],["TikTok and LinkedIn","Where the work meets people"]];
 var $=function(s){return document.querySelector(s)};
 function mk(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h)e.innerHTML=h;return e}
-/* EDIT: your name in the big headline. Each word stays on one line. */
+/* EDIT: your name in the big headline */
 "Your Name".split(" ").forEach(function(word,i){if(i)$("#nm").appendChild(document.createTextNode(" "));var b=mk("b");
   word.split("").forEach(function(c){var s=mk("span");s.textContent=c;s.setAttribute("aria-hidden","true");b.appendChild(s)});$("#nm").appendChild(b)});
 TOOLS.forEach(function(t){var d=mk("div","","<strong></strong><span></span>");d.children[0].textContent=t[0];d.children[1].textContent=t[1];$("#tools").appendChild(d)});
@@ -127,7 +126,6 @@ CATS.forEach(function(k){var all=k.n==="All work",n=all?WORK.length:cnt(k.n),li=
   if(!k.still&&!k.gif)tl.firstChild.textContent="Still and GIF";
   li.appendChild(a);$("#cats").appendChild(li)});
 function hold(){clearTimeout(tm)}function drop(){tm=setTimeout(function(){pOpen(false)},200)}
-/* a tap fires mouseenter and then click, so don't close a menu that only just opened */
 wb.onclick=function(){pOpen(!panel.classList.contains("open")||Date.now()-openedAt<600)};
 [wb,panel].forEach(function(e){e.addEventListener("mouseenter",function(){hold();if(e===wb){openedAt=Date.now();pOpen(true)}});e.addEventListener("mouseleave",drop)});
 $(".logo").onclick=function(e){e.preventDefault();scrollTo(0,0)};
@@ -158,7 +156,7 @@ tabs();rows();addEventListener("hashchange",sync);sync();
 $("#wx").onclick=$("#kx").onclick=function(){location.hash="top"};$("#cx").onclick=function(){location.hash="work"};
 addEventListener("keydown",function(e){if(e.key!=="Escape")return;if(panel.classList.contains("open"))pOpen(false);else if($("#case").classList.contains("open"))location.hash="work";else if(/^#(work|contact)/.test(location.hash))location.hash="top"});
 $("#form").onsubmit=function(e){e.preventDefault();var f=e.target;location.href="mailto:you@email.com?subject="+encodeURIComponent(f.t.value+" project from "+f.n.value)+"&body="+encodeURIComponent(f.m.value+"\n\n"+f.n.value+"\n"+f.e.value)};
-/* scroll: the white section covers the hero while the name shrinks away; the statement lights up word by word */
+/* scroll effects */
 var st=$("#st"),words=st.textContent.split(" ");st.innerHTML="";words.forEach(function(w){var s=mk("span");s.textContent=w+" ";st.appendChild(s)});
 var sp=st.children,nmEl=$("#nm"),tg=$("#tg"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function onScroll(){var vh=innerHeight,y=scrollY,p=Math.min(Math.max(y/vh,0),1);
@@ -169,7 +167,7 @@ addEventListener("scroll",onScroll,{passive:true});onScroll();
 /* shrink the big name until it fits inside the window */
 function fit(){nmEl.style.fontSize="";if(nmEl.scrollWidth>nmEl.clientWidth)nmEl.style.fontSize=parseFloat(getComputedStyle(nmEl).fontSize)*nmEl.clientWidth/nmEl.scrollWidth*.96+"px"}
 addEventListener("resize",fit);if(document.fonts)document.fonts.ready.then(fit);fit();
-/* load-in: counter, then Enter, then the loader lifts and the name rises letter by letter */
+/* loading screen */
 Array.prototype.forEach.call(nmEl.querySelectorAll("span"),function(s,i){s.style.setProperty("--d",(.4+i*.07)+"s")});
 var ld=$("#load");
 function enter(){ld.classList.add("out");document.body.classList.add("in");if(!location.hash)document.body.style.overflow=""}
@@ -178,7 +176,7 @@ else{document.body.style.overflow="hidden";var t0=performance.now();
   (function tick(n){var t=Math.max(0,Math.min((n-t0)/2200,1)),v=Math.round(100*(1-Math.pow(1-t,2.4)));$("#ln").textContent=("000"+v).slice(-3);$("#lp").style.setProperty("--p",v+"%");
     if(t<1)requestAnimationFrame(tick);else{$("#ls").textContent="ready";ld.classList.add("ready");$("#en").focus()}})(t0);
   $("#en").onclick=enter}
-/* page transitions open and close as a circle from the last click or the focused link */
+/* page transitions open as a circle from the last click */
 function origin(x,y){var r=document.documentElement.style;r.setProperty("--cx",x+"px");r.setProperty("--cy",y+"px")}
 addEventListener("pointerdown",function(e){origin(e.clientX,e.clientY)},true);
 addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&document.activeElement&&document.activeElement.getBoundingClientRect){var b=document.activeElement.getBoundingClientRect();origin(b.left+b.width/2,b.top+b.height/2)}},true);
