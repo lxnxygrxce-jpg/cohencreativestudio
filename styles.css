@@ -1,8 +1,8 @@
-:root{--display:"Raffaella","Fraunces",Georgia,serif;--ui:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+:root{--display:"rafaella","Fraunces",Georgia,serif;--ui:"Raleway",system-ui,-apple-system,"Segoe UI",sans-serif;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;background:#fff}
 *,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:#fff;color:#000;font-family:var(--ui);font-size:18px;line-height:1.5;overflow-x:hidden}
+body{font-optical-sizing:auto;font-weight:400;margin:0;background:#fff;color:#000;font-family:var(--ui);font-size:18px;line-height:1.5;overflow-x:hidden}
 a{color:inherit}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .wrap{padding:0 clamp(18px,4vw,56px)}
