@@ -63,7 +63,7 @@ body.in #nm img{animation:logoBounce 1.1s .4s both}
   </section>
  
   <section class="blk use"><div class="wrap">
-    <div class="head"><h2>Things I use</h2><p>The tools behind the work, from vector logos to 3D scenes.</p></div>
+    <div class="head"><h2><img class="title-art title-practice" src="images/titles/titles-19.png" alt="In practice"></h2><p>The tools behind the work, from vector logos to 3D scenes.</p></div>
     <div class="grid" id="tools"></div>
     <p class="skills">Brand identity, visual storytelling, project management, team collaboration, client relations.</p>
   </div></section>
@@ -79,7 +79,7 @@ body.in #nm img{animation:logoBounce 1.1s .4s both}
 <section class="page blk" id="work-page" aria-hidden="true" aria-label="All work">
   <div class="bar"><b>Work</b><button id="wx">Close</button></div>
   <div class="wrap">
-    <div class="head2"><h2>All work</h2><div class="tabs" id="tabs" role="group" aria-label="Filter by medium"></div></div>
+    <div class="head2"><h2><img class="title-art title-all-work" src="images/titles/titles-18.png" alt="All work"></h2><div class="tabs" id="tabs" role="group" aria-label="Filter by medium"></div></div>
     <div class="rows" id="rows"></div>
   </div>
 </section>
@@ -97,7 +97,7 @@ body.in #nm img{animation:logoBounce 1.1s .4s both}
 <section class="page wht" id="contact-page" aria-hidden="true" aria-label="Contact">
   <div class="bar"><b>Contact</b><button id="kx">Close</button></div>
   <div class="wrap contact">
-    <h3>Say hello.</h3>
+    <h3><img class="title-art title-hello" src="images/titles/titles-21.png" alt="Say hello"></h3>
     <div>
       <p>Tell me about the brand, the campaign or the odd idea. I reply within a few days.</p>
       <a class="mail" href="mailto:you@email.com">you@email.com</a>
@@ -146,29 +146,30 @@ CATS.forEach(function(k){var all=k.n==="All work",n=all?WORK.length:cnt(k.n),li=
 function hold(){clearTimeout(tm)}function drop(){tm=setTimeout(function(){pOpen(false)},200)}
 wb.onclick=function(){pOpen(!panel.classList.contains("open")||Date.now()-openedAt<600)};
 [wb,panel].forEach(function(e){e.addEventListener("mouseenter",function(){hold();if(e===wb){openedAt=Date.now();pOpen(true)}});e.addEventListener("mouseleave",drop)});
-$(".logo").onclick=function(e){e.preventDefault();scrollTo(0,0)};
+$(".logo").onclick=function(e){e.preventDefault();if(location.hash&&location.hash!=="#top")location.hash="top";else scrollTo(0,0)};
 /* work page */
 var cur="All";
 function tabs(){var f=$("#tabs");f.innerHTML="";["All"].concat(CATS.slice(0,4).map(function(c){return c.n})).forEach(function(m){var b=mk("button");b.textContent=m;b.setAttribute("aria-pressed",m===cur);b.onclick=function(){location.hash="work-"+m.toLowerCase()};f.appendChild(b)})}
 var peek=$("#peek"),px=0,py=0,tx=0,ty=0;
+function coverOf(w){return w.id==="valley-pr"?"images/valley/retreat-x-valley.png":"images/"+w.id+"-cover.jpg"}
 function rows(){var r=$("#rows");r.innerHTML="";WORK.filter(function(w){return cur==="All"||w.medium===cur}).forEach(function(w,i){
   var b=mk("button","row","<strong></strong><em></em><small></small>");b.children[0].textContent=w.title;b.children[1].textContent="[00"+(i+1)+"] "+w.medium+", "+w.year;b.children[2].textContent=w.line;
-  b.onclick=function(){peek.classList.remove("on");location.hash=w.id};b.addEventListener("mouseenter",function(){pic(peek,"images/"+w.id+"-cover.jpg");peek.classList.add("on")});b.addEventListener("mouseleave",function(){peek.classList.remove("on")});r.appendChild(b)})}
+  b.onclick=function(){peek.classList.remove("on");location.hash=w.id};b.addEventListener("mouseenter",function(){pic(peek,coverOf(w));peek.classList.add("on")});b.addEventListener("mouseleave",function(){peek.classList.remove("on")});r.appendChild(b)})}
 addEventListener("mousemove",function(e){tx=e.clientX+28;ty=e.clientY-160});
 (function lp(){px+=(tx-px)*.14;py+=(ty-py)*.14;peek.style.transform="translate("+px+"px,"+py+"px) rotate("+((tx-px)*.05)+"deg)";requestAnimationFrame(lp)})();
 /* images: shows the file if it exists, otherwise keeps the placeholder box */
 function pic(el,src){if(!el.dataset.label)el.dataset.label=el.innerHTML;el.dataset.src=src;el.style.background="";el.innerHTML=el.dataset.label;
-  var i=new Image();i.onload=function(){if(el.dataset.src!==src)return;el.style.background="url('"+src+"') center/cover";el.innerHTML=""};i.src=src}
+  var i=new Image();i.className="media";i.alt="";i.onload=function(){if(el.dataset.src!==src)return;el.innerHTML="";el.appendChild(i)};i.src=src}
 pic($(".portrait"),"images/portrait.jpg");
 /* case + contact */
-function fill(w){pic($(".cvr"),"images/"+w.id+"-cover.jpg");$("#cbar").textContent=w.client;$("#ct").textContent=w.title;var m=$("#cm");m.innerHTML="";[["Medium",w.medium],["Year",w.year],["Tools",w.tools]].forEach(function(p){var d=mk("div","","<b></b><span></span>");d.children[0].textContent=p[0];d.children[1].textContent=p[1];m.appendChild(d)});
+function fill(w){pic($(".cvr"),coverOf(w));$("#cbar").textContent=w.client;$("#ct").textContent=w.title;var m=$("#cm");m.innerHTML="";[["Medium",w.medium],["Year",w.year],["Tools",w.tools]].forEach(function(p){var d=mk("div","","<b></b><span></span>");d.children[0].textContent=p[0];d.children[1].textContent=p[1];m.appendChild(d)});
   var b=$("#cb");b.innerHTML="<div></div><div></div>";[["The problem",w.problem],["The solution",w.solution],["The result",w.result]].forEach(function(p,i){var d=mk("div","","<h4></h4><p></p>");d.children[0].textContent=p[0];d.children[1].textContent=p[1];b.children[i?1:0].appendChild(d)});
   var s=$("#cs");s.innerHTML="";for(var i=1;i<=3;i++){var im=mk("div","ph","<span>Image "+i+"</span>");s.appendChild(im);pic(im,"images/"+w.id+"-"+i+".jpg")}
   var n=WORK[(WORK.indexOf(w)+1)%WORK.length];$("#cn").innerHTML="Next project<strong></strong>";$("#cn strong").textContent=n.title;$("#cn").onclick=function(){location.hash=n.id}}
 function show(p,o){p.classList.toggle("open",o);p.setAttribute("aria-hidden",!o);if(o)p.scrollTop=0}
 function sync(){var h=location.hash.slice(1),w=WORK.filter(function(x){return x.id===h})[0],isW=/^work/.test(h),isK=h==="contact";
   if(w)fill(w);if(isW){var k=h.slice(5).replace("-","");cur=CATS.slice(0,4).map(function(c){return c.n}).filter(function(m){return m.toLowerCase()===k})[0]||"All";tabs();rows()}
-  show($("#work-page"),isW);show($("#case"),!!w);show($("#contact-page"),isK);document.body.style.overflow=(isW||w||isK)?"hidden":"";pOpen(false);
+  show($("#work-page"),isW);show($("#case"),!!w);show($("#contact-page"),isK);$("#hd").classList.toggle("page-open",isW||!!w||isK);document.body.style.overflow=(isW||w||isK)?"hidden":"";pOpen(false);
   if(w)$("#cx").focus();else if(isW)$("#wx").focus();else if(isK)$("#kx").focus()}
 tabs();rows();addEventListener("hashchange",sync);sync();
 $("#wx").onclick=$("#kx").onclick=function(){location.hash="top"};$("#cx").onclick=function(){location.hash="work"};
@@ -332,7 +333,7 @@ function clock(){$("#lt").textContent=new Date().toLocaleTimeString("en-GB")}clo
     var c=mk("button","card",'<div class="ph"><span></span></div><b></b>');
     c.querySelector("span").textContent=w.medium;c.lastChild.textContent=w.title;
     c.onclick=function(){location.hash=w.id};
-    pic(c.firstChild,"images/"+w.id+"-cover.jpg");wheel.appendChild(c);return c;
+    pic(c.firstChild,coverOf(w));wheel.appendChild(c);return c;
   });
   var info=mk("section","wrap");info.id="info";info.appendChild(facts);
   cover.insertBefore(wheel,about);cover.insertBefore(info,about);about.remove();
@@ -345,7 +346,7 @@ function clock(){$("#lt").textContent=new Date().toLocaleTimeString("en-GB")}clo
     tools.appendChild(d);
   });
  
-  $(".door").innerHTML="<b>See all work</b>";
+  $(".door").innerHTML='<b><img class="title-art title-all-work" src="images/titles/titles-18.png" alt="All work"></b>';
   $(".end a").textContent="Cool things start with Cohen";
  
   var logo=$("header .logo");
@@ -364,7 +365,7 @@ function clock(){$("#lt").textContent=new Date().toLocaleTimeString("en-GB")}clo
   addEventListener("scroll",move,{passive:true});addEventListener("resize",move);
  
   function route(){
-    var on=location.hash==="#about";show(page,on);
+    var on=location.hash==="#about";show(page,on);if(on)$("#hd").classList.add("page-open");else if(!location.hash||location.hash==="#top")$("#hd").classList.remove("page-open");
     if(on){document.body.style.overflow="hidden";page.querySelector("button").focus()}
   }
   addEventListener("hashchange",route);route();move();
@@ -418,12 +419,9 @@ header:has([aria-expanded="true"]) .logo img{filter:brightness(0)}
   addEventListener("scroll",paint,{passive:true});addEventListener("resize",paint);paint();
  
   /* footer */
-  link.innerHTML='<span class="l1">Let’s creatively</span><span class="l2">collaborate</span>';
+  link.innerHTML='<img class="title-art title-collaborate" src="images/titles/titles-20.png" alt="Let’s creatively collaborate">';
   function fit(){
-    Array.prototype.forEach.call(link.children,function(s){
-      s.style.fontSize="100px";
-      s.style.fontSize=Math.min(100*link.clientWidth/s.offsetWidth*.97,innerHeight*.36)+"px";
-    });
+    link.firstChild.style.maxHeight=Math.min(innerHeight*.62,700)+"px";
   }
   addEventListener("resize",fit);document.fonts.ready.then(fit);setTimeout(fit,1500);fit();
  
@@ -487,7 +485,7 @@ header:has([aria-expanded="true"]) .logo img{filter:brightness(0)}
  
   /* full story on the About page */
   var box=$("#about-page .wrap"),portrait=box.querySelector(".portrait");
-  box.innerHTML='<div class="story"><h2>Hi! I’m Laney.</h2>'+
+  box.innerHTML='<div class="story"><h2><img class="title-art title-about" src="images/titles/titles-01.png" alt="About me"></h2>'+
   '<p>I am a multimedia designer from small-town central Pennsylvania, destined for BIG places. My design work is bold, passionate and insightful, with my strengths lying in applied graphic design.</p>'+
   '<h3>Experience</h3><p>I have experience working on client, in-house and legacy brand design projects. Earning degrees in both communications and design at Penn State University has given me the tools to make information-based creative decisions and execute on them. All of the work I have created, and will create, practices out-of-the-box thinking, measurable success and practical, hands-on skill.</p>'+
   '<h3>Sidequest champion</h3><p>On a personal level, I consider myself somewhat of a sidequest champion. I love adventure. I’ve flown a plane, hiked a mountain in Scotland and attended about 30 concerts (two of which were in a foreign country!). Traveling fuels my creative passions, and I often capture my experiences through photography and journaling.</p>'+
@@ -510,9 +508,9 @@ header:has([aria-expanded="true"]) .logo img{filter:brightness(0)}
  
   /* see all work: every drawing stays inside the box */
   var old=$(".door"),door=old.cloneNode(true);
-  Array.prototype.forEach.call(door.querySelectorAll("img"),function(i){i.remove()});
+  Array.prototype.forEach.call(door.querySelectorAll("img:not(.title-art)"),function(i){i.remove()});
   old.parentNode.replaceChild(door,old);
-  function off(){Array.prototype.forEach.call(door.querySelectorAll("img"),function(i){i.remove()})}
+  function off(){Array.prototype.forEach.call(door.querySelectorAll("img:not(.title-art)"),function(i){i.remove()})}
   function on(){
     off();
     var w=door.clientWidth,h=door.clientHeight,size=Math.min(72,w*.15);
@@ -552,7 +550,7 @@ header:has([aria-expanded="true"]) .logo img{filter:brightness(0)}
     var c=mk("button","card",'<div class="ph"><span></span></div><b></b>');
     c.querySelector("span").textContent=w.medium;c.lastChild.textContent=w.title;
     c.onclick=function(){location.hash=w.id};
-    pic(c.firstChild,"images/"+w.id+"-cover.jpg");ring.appendChild(c);return c;
+    pic(c.firstChild,coverOf(w));ring.appendChild(c);return c;
   });
  
   var step=0;
@@ -602,6 +600,7 @@ header:has([aria-expanded="true"]) .logo img{filter:brightness(0)}
 #story .lead{font:800 clamp(26px,3.6vw,52px)/1.3 var(--ui);max-width:24em;margin-top:48px}
 .slides{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .slides .ph{flex:0 0 min(80vw,900px);aspect-ratio:16/10;scroll-snap-align:center}
+.valley-cover{width:100%;aspect-ratio:9/16;max-height:82svh;margin:0 auto;background-size:contain!important}
 .slidebar{display:flex;justify-content:center;gap:32px;margin-top:16px}
 .film{width:100%;aspect-ratio:16/9;background:#000;color:#fff;display:flex;align-items:center;justify-content:center}
 .sketches{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
@@ -614,7 +613,7 @@ header:has([aria-expanded="true"]) .logo img{filter:brightness(0)}
   addEventListener("pointermove",function(e){
     if(e.pointerType!=="mouse")return;
     cur.style.opacity=1;cur.style.transform="translate("+e.clientX+"px,"+e.clientY+"px)";
-    cur.classList.toggle("big",!!(e.target.closest&&e.target.closest("a,button")));
+    cur.classList.toggle("big",!!(e.target.closest&&e.target.closest('a,button,input,select,textarea,[role="button"],video[controls]')));
   },true);
  
   /* black circle takes over after the blue statement */
@@ -643,6 +642,33 @@ header:has([aria-expanded="true"]) .logo img{filter:brightness(0)}
     }
     $("#cbar").textContent=w.client;$("#ct").textContent=w.title;
     var s=$("#story");
+    if(w.id==="valley-pr"){
+      var valleyFiles={
+        launch:["1","5","6","7","8","11","12","13","14"],
+        pin:["1","2","3","4","5","6","7","8","9","10","11","12"],
+        applications:["1","2","3","4","5"]
+      };
+      function valleySlides(folder,names,label){
+        var h='<h4>'+label+'</h4><div class="slides">';
+        names.forEach(function(name){h+='<div class="ph" data-file="images/valley/'+folder+'/'+name+'.png"><span>'+label+' '+name+'</span></div>'});
+        return h+'</div><div class="slidebar"><button data-go="-1" aria-label="Previous image">←</button><button data-go="1" aria-label="Next image">→</button></div>';
+      }
+      s.innerHTML='<section><p class="lead">'+w.problem+'</p></section>'+
+        '<section><div class="ph valley-cover" data-file="images/valley/retreat-x-valley.png"><span>VALLEY x Retreat</span></div></section>'+
+        '<section>'+valleySlides("launch",valleyFiles.launch,"Digital launch")+'</section>'+
+        '<section><h4>What I made</h4><p>'+w.solution+'</p></section>'+
+        '<section>'+valleySlides("pin-fundraiser",valleyFiles.pin,"Pin fundraiser")+'</section>'+
+        '<section>'+valleySlides("applications",valleyFiles.applications,"Applications")+'</section>'+
+        '<section><h4>The takeaway</h4><p>'+w.result+'</p></section>';
+      Array.prototype.forEach.call(s.querySelectorAll("[data-file]"),function(el){pic(el,el.dataset.file)});
+      Array.prototype.forEach.call(s.querySelectorAll("[data-go]"),function(b){
+        b.onclick=function(){var t=b.parentElement.previousElementSibling;t.scrollBy({left:b.dataset.go*t.firstChild.offsetWidth,behavior:"smooth"})};
+      });
+      Array.prototype.forEach.call(s.children,function(el){watcher.observe(el)});
+      var next=WORK[(WORK.indexOf(w)+1)%WORK.length];
+      $("#cn").innerHTML="Next project<strong></strong>";$("#cn strong").textContent=next.title;$("#cn").onclick=function(){location.hash=next.id};
+      return;
+    }
     s.innerHTML='<section><p class="lead">'+w.problem+'</p></section>'+
       '<section><div class="slides">'+boxes("-",4,"Project image")+'</div><div class="slidebar"><button data-go="-1" aria-label="Previous image">←</button><button data-go="1" aria-label="Next image">→</button></div></section>'+
       '<section><h4>What I made</h4><p>'+w.solution+'</p></section>'+
@@ -662,6 +688,39 @@ header:has([aria-expanded="true"]) .logo img{filter:brightness(0)}
   sync();
 })();
 </script>
+<style>
+:root{--header-space:calc(env(safe-area-inset-top,0px) + 52px)}
+header#hd{z-index:90}
+ #panel{z-index:89}
+header#hd.page-open{padding:calc(env(safe-area-inset-top,0px) + 6px) clamp(18px,4vw,56px) 6px;background:#fff!important;color:#000!important}
+header#hd.page-open nav{display:none}
+header#hd.page-open .logo{--h:40px}
+header#hd.page-open .logo img{filter:brightness(0)!important}
+header#hd.page-open .logo .top img{filter:brightness(0) invert(1)!important}
+.page{padding-top:0}
+.page .bar{top:var(--header-space);margin-bottom:var(--header-space)}
+.ph{position:relative}
+.ph img.media{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.ph:has(>img.media){padding:0;border-color:transparent;background:#fff}
+.head2{justify-content:center;flex-direction:column;align-items:center;text-align:center}
+.head2 h2{width:min(100%,680px)}
+.tabs{justify-content:center}
+.title-art{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
+.title-practice{max-width:min(100%,620px)}
+#work-page .title-all-work{max-width:min(100%,700px)}
+.title-about{max-width:min(100%,760px)}
+.title-hello{max-width:min(100%,760px)}
+.title-collaborate{width:100%;max-width:100%;max-height:62svh}
+.door b .title-all-work{width:min(100%,700px);margin:0 auto}
+.door b{display:block;width:100%}
+#cursor{background:#fff!important;border:0!important;mix-blend-mode:difference}
+#cursor.big{background:#fff!important;box-shadow:none!important}
+.cover .end a{display:flex;align-items:center}
+@media (max-width:600px){
+  :root{--header-space:calc(env(safe-area-inset-top,0px) + 52px)}
+  .title-collaborate{max-height:48svh}
+}
+</style>
 </body>
 </html>
  
