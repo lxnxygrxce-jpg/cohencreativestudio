@@ -1,4 +1,4 @@
-:root{--display:"rafaella","Fraunces",Georgia,serif;--ui:"Raleway",system-ui,-apple-system,"Segoe UI",sans-serif;
+:root{--display:"Raleway",system-ui,-apple-system,"Segoe UI",sans-serif;--ui:"Raleway",system-ui,-apple-system,"Segoe UI",sans-serif;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;background:#fff}
 *,*::before,*::after{box-sizing:inherit}
@@ -129,4 +129,5 @@ form button:hover{background:#fff;color:#000}
 @media (hover:none){.tile{filter:none}.peek{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 .logo img{display:block;height:65px;width:auto}
+h1,h2,h3,h4,.panel .t,#st,.grid strong,.door strong,.door b,.end a,.row strong,.case h3,.body h4,.next strong,.contact h3,.mail{font-family:var(--ui);font-style:italic;font-weight:800}
 
