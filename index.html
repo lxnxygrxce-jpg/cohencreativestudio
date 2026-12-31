@@ -5,7 +5,7 @@
 <title>Cohen Creative Studio</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,900&family=Raleway:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,500;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://use.typekit.net/kuq3fle.css">
 <link rel="stylesheet" href="styles.css">
 <style>
@@ -37,8 +37,18 @@ body.in #nm img{animation:logoBounce 1.1s .4s both}
     <button id="wb" aria-expanded="false" aria-controls="panel">Work</button>
     <a href="#about">About</a><a href="#contact">Contact</a>
   </nav>
+  <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
 </header>
 <div class="panel" id="panel" role="region" aria-label="Work categories"><ul id="cats"></ul></div>
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <div class="mobile-menu-head">
+    <a class="mobile-brand" href="#top"><img src="brand/logo.png" alt="Cohen Creative Studio"></a>
+    <button id="mobile-menu-close" aria-label="Close navigation menu">Close</button>
+  </div>
+  <nav class="mobile-menu-links" aria-label="Mobile main">
+    <a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+</div>
  
 <main>
 <div class="hero blk" id="top">
@@ -132,6 +142,16 @@ var WORK=[
 var TOOLS=[["Illustrator","Logos and vector systems"],["InDesign","Layouts and campaigns"],["Photoshop","Images and social assets"],["Blender","3D and motion studies"],["Claude","Ideas and code"],["ChatGPT","Research and drafts"],["Copilot","Quick edits"],["TikTok and LinkedIn","Where the work meets people"]];
 var $=function(s){return document.querySelector(s)};
 function mk(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h)e.innerHTML=h;return e}
+var mobileMenu=$("#mobile-menu"),menuToggle=$("#menu-toggle");
+function mobileMenuOpen(open){
+  mobileMenu.classList.toggle("open",open);
+  mobileMenu.setAttribute("aria-hidden",!open);
+  menuToggle.setAttribute("aria-expanded",open);
+  document.body.style.overflow=open?"hidden":"";
+}
+menuToggle.onclick=function(){mobileMenuOpen(!mobileMenu.classList.contains("open"))};
+$("#mobile-menu-close").onclick=function(){mobileMenuOpen(false);menuToggle.focus()};
+Array.prototype.forEach.call(mobileMenu.querySelectorAll("a"),function(a){a.onclick=function(){mobileMenuOpen(false)}});
 TOOLS.forEach(function(t){var d=mk("div","","<strong></strong><span></span>");d.children[0].textContent=t[0];d.children[1].textContent=t[1];$("#tools").appendChild(d)});
 /* dropdown */
 var panel=$("#panel"),wb=$("#wb"),tm,openedAt=0;
@@ -168,12 +188,13 @@ function fill(w){pic($(".cvr"),coverOf(w));$("#cbar").textContent=w.client;$("#c
   var n=WORK[(WORK.indexOf(w)+1)%WORK.length];$("#cn").innerHTML="Next project<strong></strong>";$("#cn strong").textContent=n.title;$("#cn").onclick=function(){location.hash=n.id}}
 function show(p,o){p.classList.toggle("open",o);p.setAttribute("aria-hidden",!o);if(o)p.scrollTop=0}
 function sync(){var h=location.hash.slice(1),w=WORK.filter(function(x){return x.id===h})[0],isW=/^work/.test(h),isK=h==="contact";
+  if(mobileMenu.classList.contains("open"))mobileMenuOpen(false);
   if(w)fill(w);if(isW){var k=h.slice(5).replace("-","");cur=CATS.slice(0,4).map(function(c){return c.n}).filter(function(m){return m.toLowerCase()===k})[0]||"All";tabs();rows()}
   show($("#work-page"),isW);show($("#case"),!!w);show($("#contact-page"),isK);$("#hd").classList.toggle("page-open",isW||!!w||isK);document.body.style.overflow=(isW||w||isK)?"hidden":"";pOpen(false);
   if(w)$("#cx").focus();else if(isW)$("#wx").focus();else if(isK)$("#kx").focus()}
 tabs();rows();addEventListener("hashchange",sync);sync();
 $("#wx").onclick=$("#kx").onclick=function(){location.hash="top"};$("#cx").onclick=function(){location.hash="work"};
-addEventListener("keydown",function(e){if(e.key!=="Escape")return;if(panel.classList.contains("open"))pOpen(false);else if($("#case").classList.contains("open"))location.hash="work";else if(/^#(work|contact)/.test(location.hash))location.hash="top"});
+addEventListener("keydown",function(e){if(e.key!=="Escape")return;if(mobileMenu.classList.contains("open"))mobileMenuOpen(false);else if(panel.classList.contains("open"))pOpen(false);else if($("#case").classList.contains("open"))location.hash="work";else if(/^#(work|contact)/.test(location.hash))location.hash="top"});
 $("#form").onsubmit=function(e){e.preventDefault();var f=e.target;location.href="mailto:you@email.com?subject="+encodeURIComponent(f.t.value+" project from "+f.n.value)+"&body="+encodeURIComponent(f.m.value+"\n\n"+f.n.value+"\n"+f.e.value)};
 /* scroll effects */
 var st=$("#st"),words=st.textContent.split(" ");st.innerHTML="";words.forEach(function(w){var s=mk("span");s.textContent=w+" ";st.appendChild(s)});
@@ -346,7 +367,7 @@ function clock(){$("#lt").textContent=new Date().toLocaleTimeString("en-GB")}clo
     tools.appendChild(d);
   });
  
-  $(".door").innerHTML='<b><img class="title-art title-all-work" src="images/titles/titles-18.png" alt="All work"></b>';
+  $(".door").innerHTML='<b>See all work</b>';
   $(".end a").textContent="Cool things start with Cohen";
  
   var logo=$("header .logo");
@@ -372,7 +393,6 @@ function clock(){$("#lt").textContent=new Date().toLocaleTimeString("en-GB")}clo
 })();
 </script>
 <!-- TWEAKS: paste below the redesign block, just above </body> -->
-<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,500;0,700;0,800;1,500&display=swap" rel="stylesheet">
 <style>
 /* big headings stay Rafaella (your --display font); subheadings are bold Raleway */
 #tools strong,.body h4,.card b,#info .facts b,#about-page .facts b{font-family:var(--ui);font-weight:800;letter-spacing:0;opacity:1}
@@ -391,7 +411,7 @@ header:has([aria-expanded="true"]) .logo img{filter:brightness(0)}
  
 /* see all work */
 .cover .door{position:relative;overflow:hidden;padding-top:140px;padding-bottom:140px;cursor:default}
-.door b{position:relative;z-index:1;cursor:pointer;background:none;color:#000;border-radius:0;padding:0 0 6px;border-bottom:3px solid #000;font:800 clamp(28px,4vw,52px) var(--ui)}
+.door b{position:relative;z-index:1;cursor:pointer;background:none;color:#000;border-radius:0;padding:0 0 4px;border-bottom:1.5px solid #000;font:italic 800 clamp(28px,3.2vw,42px) var(--ui)}
 .door:hover b{background:none}
 .door img{position:absolute;pointer-events:none;object-fit:contain;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes pop{from{opacity:0;transform:scale(0)}}
@@ -459,12 +479,12 @@ header:has([aria-expanded="true"]) .logo img{filter:brightness(0)}
 .stream{padding:8px 0;font-size:clamp(14px,1.4vw,19px)}
  
 /* compact see all work */
-.cover .door{padding-top:110px;padding-bottom:110px}
+.cover .door{padding-top:175px;padding-bottom:175px}
  
 #flood #st{font-size:clamp(30px,min(5.6vw,10svh),112px)}
 #about-page .story{max-width:68ch}
 #about-page .story h2{font-size:clamp(48px,8vw,120px);margin-bottom:24px}
-#about-page .story h3{font:800 22px var(--ui);margin:32px 0 8px}
+#about-page .story h3{font:italic 800 22px var(--ui);margin:32px 0 8px}
 #about-page .story p{font:400 19px/1.65 var(--ui);margin:0 0 16px}
 </style>
 <script>
@@ -508,17 +528,25 @@ header:has([aria-expanded="true"]) .logo img{filter:brightness(0)}
  
   /* see all work: every drawing stays inside the box */
   var old=$(".door"),door=old.cloneNode(true);
-  Array.prototype.forEach.call(door.querySelectorAll("img:not(.title-art)"),function(i){i.remove()});
+  Array.prototype.forEach.call(door.querySelectorAll("img"),function(i){i.remove()});
   old.parentNode.replaceChild(door,old);
-  function off(){Array.prototype.forEach.call(door.querySelectorAll("img:not(.title-art)"),function(i){i.remove()})}
+  function off(){Array.prototype.forEach.call(door.querySelectorAll("img"),function(i){i.remove()})}
   function on(){
     off();
-    var w=door.clientWidth,h=door.clientHeight,size=Math.min(72,w*.15);
-    [8,9,15,3,4,10,12,1,5,14].forEach(function(n,i){
-      var im=brush(n),col=i%5,top=i<5;
+    var w=door.clientWidth,h=door.clientHeight;
+    var numbers=[8,9,15,3,4,10,12,1,5,14];
+    for(var i=numbers.length-1;i>0;i--){
+      var j=Math.floor(Math.random()*(i+1)),value=numbers[i];
+      numbers[i]=numbers[j];numbers[j]=value;
+    }
+    numbers.forEach(function(n,i){
+      var im=brush(n),padding=parseFloat(getComputedStyle(door).paddingTop);
+      var maxSize=Math.max(0,Math.min(160,w*.3,(w-word.offsetWidth)/2-12,padding-12));
+      var minSize=Math.min(90,maxSize),size=minSize+Math.random()*(maxSize-minSize),angle=i/numbers.length*Math.PI*2;
+      var radiusX=word.offsetWidth/2+size/2+12,radiusY=word.offsetHeight/2+size/2+12;
       im.style.width=im.style.height=size+"px";
-      im.style.left=(w*.04+col*(w*.92-size)/4)+"px";
-      im.style.top=(top?10+(col%2)*18:h-size-10-(col%2)*18)+"px";
+      im.style.left=(w/2+Math.cos(angle)*radiusX-size/2)+"px";
+      im.style.top=(h/2+Math.sin(angle)*radiusY-size/2)+"px";
       im.style.animationDelay=i*.04+"s";
       door.appendChild(im);
     });
@@ -595,9 +623,9 @@ header:has([aria-expanded="true"]) .logo img{filter:brightness(0)}
 #cursor.big{width:44px;height:44px;margin:-22px;background:transparent;box-shadow:0 0 0 2px #000}
 #story section{margin:0 0 110px;opacity:0;transform:translateY(90px);transition:opacity .8s,transform .8s}
 #story section.seen{opacity:1;transform:none}
-#story h4{font:800 24px var(--ui);margin-bottom:12px}
+#story h4{font:italic 800 24px var(--ui);margin-bottom:12px}
 #story p{max-width:66ch}
-#story .lead{font:800 clamp(26px,3.6vw,52px)/1.3 var(--ui);max-width:24em;margin-top:48px}
+#story .lead{font:italic 800 clamp(26px,3.6vw,52px)/1.3 var(--ui);max-width:24em;margin-top:48px}
 .slides{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .slides .ph{flex:0 0 min(80vw,900px);aspect-ratio:16/10;scroll-snap-align:center}
 .valley-cover{width:100%;aspect-ratio:9/16;max-height:82svh;margin:0 auto;background-size:contain!important}
@@ -689,17 +717,23 @@ header:has([aria-expanded="true"]) .logo img{filter:brightness(0)}
 })();
 </script>
 <style>
-:root{--header-space:calc(env(safe-area-inset-top,0px) + 52px)}
+:root{--header-space:calc(env(safe-area-inset-top,0px) + 96px)}
 header#hd{z-index:90}
  #panel{z-index:89}
-header#hd.page-open{padding:calc(env(safe-area-inset-top,0px) + 6px) clamp(18px,4vw,56px) 6px;background:#fff!important;color:#000!important}
+header#hd.page-open{background:transparent!important;color:#000!important;pointer-events:none}
 header#hd.page-open nav{display:none}
-header#hd.page-open .logo{--h:40px}
+header#hd.page-open .logo{pointer-events:auto}
 header#hd.page-open .logo img{filter:brightness(0)!important}
 header#hd.page-open .logo .top img{filter:brightness(0) invert(1)!important}
+.menu-toggle{display:none}
+.mobile-menu{display:none}
 .page{padding-top:0}
-.page .bar{top:var(--header-space);margin-bottom:var(--header-space)}
+.page .bar{top:0;height:var(--header-space);margin-bottom:0;padding:calc(env(safe-area-inset-top,0px) + 16px) clamp(18px,4vw,56px) 16px;justify-content:flex-end}
+.page .bar>b{position:absolute;left:50%;transform:translateX(-50%);width:calc(100% - 320px);overflow:hidden;text-align:center;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(16px,1.7vw,20px);pointer-events:none}
+.page .bar>b{font-family:var(--ui);font-style:italic;font-weight:800}
+.page .bar button{flex-shrink:0}
 .ph{position:relative}
+.peek.ph{position:fixed}
 .ph img.media{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
 .ph:has(>img.media){padding:0;border-color:transparent;background:#fff}
 .head2{justify-content:center;flex-direction:column;align-items:center;text-align:center}
@@ -711,15 +745,30 @@ header#hd.page-open .logo .top img{filter:brightness(0) invert(1)!important}
 .title-about{max-width:min(100%,760px)}
 .title-hello{max-width:min(100%,760px)}
 .title-collaborate{width:100%;max-width:100%;max-height:62svh}
-.door b .title-all-work{width:min(100%,700px);margin:0 auto}
-.door b{display:block;width:100%}
+.door b{display:table;width:max-content;max-width:100%;margin:0 auto}
 #cursor{background:#fff!important;border:0!important;mix-blend-mode:difference}
 #cursor.big{background:#fff!important;box-shadow:none!important}
 .cover .end a{display:flex;align-items:center}
-@media (max-width:600px){
-  :root{--header-space:calc(env(safe-area-inset-top,0px) + 52px)}
+@media (max-width:620px){
+  :root{--header-space:calc(env(safe-area-inset-top,0px) + 76px)}
+  .cover .door{padding-top:125px;padding-bottom:125px}
+  header#hd nav{display:none}
+  .menu-toggle{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:48px;height:48px;padding:8px;border:0;background:none;color:inherit}
+  .menu-toggle span{display:block;width:24px;height:2px;background:currentColor}
+  header#hd.page-open .menu-toggle{display:none}
+  .mobile-menu{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 16px) clamp(20px,7vw,40px) 28px;background:#fff;color:#000;visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+  .mobile-menu.open{visibility:visible;opacity:1;transform:none;transition:opacity .25s,transform .25s}
+  .mobile-menu-head{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1.5px solid #000;padding-bottom:14px}
+  .mobile-brand{display:block;max-width:min(72vw,360px)}
+  .mobile-brand img{display:block;width:100%;height:64px;object-fit:contain;object-position:left center}
+  #mobile-menu-close{font:inherit;font-size:16px;padding:8px 12px;border:1.5px solid #000;background:#fff;color:#000}
+  .page .bar>b{width:calc(100% - 180px);font-size:clamp(14px,4vw,18px)}
+  .mobile-menu-links{display:grid;margin-top:clamp(28px,8vh,64px)}
+  .mobile-menu-links a{padding:18px 0;border-bottom:1.5px solid #000;font:italic 800 clamp(34px,10vw,56px)/1 var(--ui);text-decoration:none}
+  .mobile-menu-links a:first-child{border-top:1.5px solid #000}
   .title-collaborate{max-height:48svh}
 }
+@media (max-width:420px){:root{--header-space:calc(env(safe-area-inset-top,0px) + 76px)}}
 </style>
 </body>
 </html>
